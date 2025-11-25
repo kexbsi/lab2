@@ -1,0 +1,135 @@
+/* --- style_grid.css (Percentage Fixed) --- */
+
+* {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+    overflow: hidden;
+}
+
+.container {
+    height: 100%;
+    display: grid;
+    
+    /* Вертикальна сітка: 
+       1. Хедер (120px) 
+       2. Main (все вільне місце - 1fr) 
+       3. Футер (100px) */
+    grid-template-rows: 120px 1fr 100px;
+    
+    /* Горизонтальна сітка: одна колонка на всю ширину */
+    grid-template-columns: 100%;
+    
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+}
+
+.header {
+    grid-area: header;
+    background: #1E1E37;
+    color: white;
+    line-height: 120px;
+    padding-left: 30px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* MAIN */
+.main {
+    grid-area: main;
+    display: grid;
+    
+    /* БУЛО: 3fr 1fr */
+    /* СТАЛО: Жорсткі відсотки, як у Float/Flex */
+    grid-template-columns: 75% 25%;
+    
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ЛІВА ЧАСТИНА */
+.left-content {
+    display: grid;
+    /* Верх (все вільне місце) і Низ (65px - факти) */
+    grid-template-rows: 1fr 65px;
+    overflow: hidden;
+    /* Рамки тут немає, вона на галереї */
+}
+
+/* РЯДОК (Sidebar + Content) */
+.row {
+    display: grid;
+    
+    /* БУЛО: 1fr 2fr */
+    /* СТАЛО: Жорсткі відсотки (1/3 та 2/3) */
+    grid-template-columns: 33.3333% 66.6666%;
+    
+    overflow: hidden;
+}
+
+/* ЕЛЕМЕНТИ */
+.sidebar {
+    background: #e6e6e6;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.content {
+    background: #ffffff;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* ФАКТИ */
+.facts {
+    background-color: #2C2C2C;
+    color: #FFFFFF;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ГАЛЕРЕЯ */
+.gallery {
+    background: #f5f5f5;
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto;
+    /* Рамка зліва, 2px */
+    border-left: 2px solid #ccc;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    margin: 10px auto;
+    border-radius: 8px;
+    display: block;
+}
+
+/* ФУТЕР */
+.footer {
+    grid-area: footer;
+    background: #1E1E37;
+    color: white;
+    line-height: 100px;
+    padding-left: 30px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Стилі списків */
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li { margin: 10px 0; font-weight: bold; }
+.sidebar a { text-decoration: none; color: #0A0A23; display: block; }
